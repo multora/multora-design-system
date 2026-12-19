@@ -17,6 +17,10 @@ The design system behind [Multora](https://www.multora.com): design tokens, comp
 
 Load Inter and Inter Tight yourself (both are open source, SIL OFL). The system does not ship font files.
 
+## Use it with AI
+
+The system is plain text, so any AI assistant can design with it. [docs/use-with-ai.md](docs/use-with-ai.md) has a starter prompt and steps for Claude, ChatGPT, Gemini, Grok and coding assistants. `AGENTS.md` holds the short rules for assistants working in your project.
+
 ## What is not included
 
 - **No component library.** There are no framework components here (React, Blazor and so on). Heavier controls such as data grids, rich text editors and chart libraries are left to you: style them with the tokens.
