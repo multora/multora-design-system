@@ -1,0 +1,9 @@
+{
+  "name": "multora-design-system",
+  "version": "0.1.0",
+  "description": "The Multora design system: tokens, component styles and guidelines. Plain CSS and HTML.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "build": "node scripts/build-tokens.mjs" },
+  "repository": { "type": "git", "url": "git+https://github.com/multora/multora-design-system.git" }
+}

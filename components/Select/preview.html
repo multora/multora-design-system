@@ -1,0 +1,34 @@
+<!-- @dsCard group="Forms" height=360 subtitle="Single and multiple pick lists" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Select</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-trig{width:100%;font:inherit;cursor:pointer;text-align:left}
+.x-list{margin-top:4px;padding:4px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.x-opt{display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 8px;border-radius:var(--radius-md);color:var(--text-secondary)}
+.x-hov{background:var(--bg-primary_hover)}.x-sel{color:var(--text-brand);font-weight:500}
+.x-chip{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 8px;height:24px;border-radius:var(--radius-sm);background:var(--bg-tertiary);color:var(--text-secondary)}
+.x-chip button{display:grid;place-items:center;width:18px;height:18px;border:0;padding:0;background:none;color:var(--fg-tertiary);border-radius:var(--radius-sm);cursor:pointer}
+.x-chip button:hover{background:var(--bg-quaternary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start">
+<div class="m-field"><label for="sel1">Region</label><button type="button" id="sel1" class="m-input x-trig" aria-haspopup="listbox" aria-expanded="true"><span class="m-t1" style="flex:1;text-align:left">Ontario West</span><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="x-list" role="listbox" aria-label="Region"><div class="x-opt" role="option" aria-selected="false">GTA Central</div><div class="x-opt x-hov" role="option" aria-selected="false">GTA East</div><div class="x-opt x-sel" role="option" aria-selected="true">Ontario West <svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="x-opt" role="option" aria-selected="false">Western Canada</div></div></div>
+<div class="m-field"><label for="sel2">Regions</label><div class="m-input x-multi" style="height:auto;min-height:var(--control-md);flex-wrap:wrap;padding:3px 6px"><span class="x-chip">GTA Central<button type="button" aria-label="Remove GTA Central"><svg class="m-icon " width="12" height="12" style="width:12px;height:12px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></span><span class="x-chip">Texas<button type="button" aria-label="Remove Texas"><svg class="m-icon " width="12" height="12" style="width:12px;height:12px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></span><input id="sel2" placeholder="Search regions" style="min-width:90px"></div>
+<span class="m-hint">Type to filter. Selected regions show as chips.</span>
+<div class="x-list" role="listbox" aria-label="Regions" aria-multiselectable="true"><div class="x-opt x-sel" role="option" aria-selected="true">GTA Central <svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="x-opt" role="option" aria-selected="false">Illinois</div><div class="x-opt x-sel" role="option" aria-selected="true">Texas <svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div></div></div>
+</div>
+<span class="x-lbl">Trigger matches Input (32px). Popup: bg-primary, border-secondary, radius-lg, shadow-md. Selected option: text-brand with a check; hover bg-primary_hover.</span>
+</div>
+
+</body>
+</html>

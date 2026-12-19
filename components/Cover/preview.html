@@ -1,0 +1,48 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Cover</title>
+<style>
+html,body{margin:0;height:288px;background:var(--bg-secondary)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden}
+.cv svg{position:absolute;left:0;top:0}
+.ink{fill:var(--text-primary)}
+.brand{fill:var(--bg-brand-solid)}
+.tint{fill:var(--bg-brand-secondary)}
+.back{fill:var(--bg-tertiary)}
+.front{fill:var(--bg-primary)}
+.tile{rx:var(--radius-md)}
+.txt{position:absolute;left:48px;bottom:40px;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.nm{margin:0;font-family:var(--font-sans);font-size:96px;line-height:.92;font-weight:600;letter-spacing:-2px;color:var(--text-primary)}
+.tg{margin:0;font-size:14px;line-height:20px;color:var(--text-tertiary)}
+</style>
+</head>
+<body>
+<div class="cv">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: bg-tertiary 160x288 (the back layer), bg-primary 160x288 (the front layer), bg-brand-solid 320x176, bg-brand-secondary 320x112, text-primary 160x288 slab.
+     arrangement: a strip of unequal vertical bands stepping from back to front, the way the app stacks sidebar, canvas and panel; brand block top-right, tint under it.
+     pattern: "geometric, modular, dense UI" -> rows of 32px tiles cut by radius-md, some merged two-wide like grid rows; chosen because Multora is tables and tiles on a 4px grid.
+     steps: tile 32 (control-md), gap 8 (space-2), inset 16 (space-4); radius radius-md. -->
+<rect class="back" x="480" y="0" width="160" height="288"></rect>
+<rect class="front" x="640" y="0" width="160" height="288"></rect>
+<rect class="brand" x="640" y="0" width="320" height="176"></rect>
+<rect class="tint" x="640" y="176" width="320" height="112"></rect>
+<rect class="ink" x="480" y="200" width="160" height="88"></rect>
+<g class="tile">
+<rect class="tint tile" x="496" y="16" width="72" height="32"></rect><rect class="front tile" x="576" y="16" width="32" height="32"></rect>
+<rect class="front tile" x="496" y="56" width="32" height="32"></rect><rect class="tint tile" x="536" y="56" width="72" height="32"></rect>
+<rect class="front tile" x="496" y="96" width="112" height="32"></rect>
+<rect class="tint tile" x="496" y="136" width="32" height="32"></rect><rect class="front tile" x="536" y="136" width="32" height="32"></rect><rect class="front tile" x="576" y="136" width="32" height="32"></rect>
+<rect class="tint tile" x="656" y="16" width="112" height="32"></rect><rect class="tint tile" x="776" y="16" width="32" height="32"></rect>
+<rect class="tint tile" x="656" y="56" width="32" height="32"></rect><rect class="tint tile" x="696" y="56" width="152" height="32"></rect>
+<rect class="tint tile" x="656" y="96" width="72" height="32"></rect>
+<rect class="brand tile" x="656" y="200" width="152" height="32"></rect><rect class="brand tile" x="816" y="200" width="32" height="32"></rect>
+<rect class="brand tile" x="656" y="240" width="32" height="32"></rect><rect class="brand tile" x="696" y="240" width="72" height="32"></rect>
+<rect class="back tile" x="496" y="216" width="72" height="32"></rect><rect class="back tile" x="576" y="216" width="32" height="32"></rect>
+</g>
+</svg>
+<div class="txt"><h1 class="nm"><img src="/_blob/34ef82e22d37919a2d48a966107a677d" alt="Multora" height="96" style="display:block;height:96px;width:auto"></h1><p class="tg">A short type scale. Hierarchy from color, weight and ground. Open source, with Lucide icons.</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Layout" height=230 subtitle="Title left; region · search · Inbox right" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>PageHeader</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.x-lbl{color:var(--text-quaternary)}.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+
+.x-hd{display:flex;align-items:center;gap:8px;height:56px;padding:0 24px 0 32px;background:var(--bg-secondary);border:1px solid var(--border-secondary)}
+.x-title{flex:1;margin:0;font-family:var(--font-display);font-size:16px;line-height:24px;font-weight:600;color:var(--text-primary)}
+.x-search{display:flex;align-items:center;gap:8px;width:240px;height:32px;box-sizing:border-box;padding:0 6px 0 10px;border:1px solid var(--border-primary);border-radius:var(--radius-md);background:var(--bg-primary);color:var(--text-tertiary);font:inherit;cursor:pointer;text-align:left}
+.x-kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--border-secondary);border-radius:var(--radius-sm);background:var(--bg-secondary);font-size:12px;font-weight:500;color:var(--text-tertiary)}
+.x-ib{position:relative}.x-dot{position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:999px;background:var(--bg-brand-solid);box-shadow:0 0 0 2px var(--bg-primary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div class="x-hd"><h1 class="x-title">Locations</h1>
+<button type="button" class="m-btn m-btn--secondary">All regions<svg class="m-icon" width="14" height="14" style="width:14px;height:14px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/> <path d="m7 9 5-5 5 5"/></svg></button>
+<button type="button" class="x-search" aria-label="Search" aria-keyshortcuts="Control+K"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg><span style="flex:1">Search</span><span class="x-kbd">Ctrl</span><span class="x-kbd">K</span></button>
+<span class="x-ib"><button type="button" class="m-btn m-btn--secondary m-btn--icon" aria-label="Inbox, 9 unread"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></button><span class="x-dot" aria-hidden="true"></span></span>
+</div>
+<span class="x-lbl">56px band on bg-secondary. The right side never changes: region selector, search (Ctrl K), Inbox.</span>
+</div>
+</body>
+</html>

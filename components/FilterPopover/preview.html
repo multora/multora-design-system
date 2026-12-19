@@ -1,0 +1,29 @@
+<!-- @dsCard group="Data" height=440 subtitle="Every filter for a grid, behind one button" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>FilterPopover</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.x-lbl{color:var(--text-quaternary)}.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+
+.x-trig{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--radius-md);background:var(--bg-brand-primary);color:var(--text-brand);font-weight:500}
+.x-pop{width:320px;margin-top:4px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.x-ph{display:flex;align-items:center;height:44px;padding:0 16px;border-bottom:1px solid var(--border-secondary)}.x-ph b{flex:1;font-weight:500;color:var(--text-primary)}
+.x-ph button{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--text-brand);cursor:pointer}
+.x-pb{display:flex;flex-direction:column;gap:12px;padding:16px}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div><span class="x-trig" aria-pressed="true"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20"/> <path d="M6 12h12"/> <path d="M9 19h6"/></svg>Filter</span>
+<div class="x-pop" role="dialog" aria-label="Filters">
+<div class="x-ph"><b>Filters</b><button type="button">Clear all</button></div>
+<div class="x-pb">
+<div class="m-field"><label>Status</label><span class="m-input"><select aria-label="Status"><option>Open</option><option>Opening</option><option>Temporarily closed</option></select></span></div>
+<div class="m-field"><label>Region</label><span class="m-input"><select aria-label="Region"><option>Peel</option><option>Halton</option><option>Toronto Central</option></select></span></div>
+<div class="m-field"><label>Owner</label><span class="m-input"><select aria-label="Owner"><option>Any owner</option><option>Corporate</option><option>Maple Crest Foods</option></select></span></div>
+</div></div></div>
+<span class="x-lbl">Filters apply as they change. The Filter button stays pressed (bg-brand-primary) while any filter is set.</span>
+</div>
+</body>
+</html>

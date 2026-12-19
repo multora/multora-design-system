@@ -1,0 +1,151 @@
+<!-- @dsCard group="Motion" height=1000 subtitle="Every pattern, live. Click to play; click again mid-way to interrupt." -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Motion</title>
+<style>
+.x-hint{color:var(--text-quaternary)}
+.x-center{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+.x-press{transition:background-color 100ms ease,transform 100ms ease}
+.x-press:active{transform:scale(.98)}
+.x-sw{position:relative;width:36px;height:20px;border-radius:var(--radius-full);border:0;padding:0;background:var(--bg-quaternary);cursor:pointer;transition:background-color 100ms ease}
+.x-sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:var(--radius-full);background:var(--bg-primary);box-shadow:var(--shadow-xs);transition:transform 150ms var(--ease-in-out)}
+.x-sw[aria-checked=true]{background:var(--bg-brand-solid)}
+.x-sw[aria-checked=true] i{transform:translateX(16px)}
+.x-sw:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.x-tabs{display:flex;gap:0;border-bottom:1px solid var(--border-secondary);background:var(--bg-primary);border-radius:var(--radius-md) var(--radius-md) 0 0}
+.x-tab{font:inherit;font-weight:500;border:0;background:none;padding:8px 12px;color:var(--text-tertiary);cursor:pointer;box-shadow:inset 0 -2px 0 transparent}
+.x-tab[aria-selected=true]{color:var(--text-brand);box-shadow:inset 0 -2px 0 var(--border-brand)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-top:0;border-radius:0 0 var(--radius-md) var(--radius-md);padding:var(--space-3);min-height:84px}
+.x-panel[data-state=open]{animation:m-fade-in 120ms var(--ease-out) both}
+.x-acc{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md);width:100%}
+.x-acc-h{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;font-weight:500;color:var(--text-primary);background:none;border:0;padding:8px 12px;cursor:pointer}
+.x-acc-h svg{transition:transform 150ms var(--ease-out)}
+.x-acc[data-open=true] .x-acc-h svg{transform:rotate(90deg)}
+.x-acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows 150ms var(--ease-in)}
+.x-acc[data-open=true] .x-acc-b{grid-template-rows:1fr;transition:grid-template-rows 200ms var(--ease-out)}
+.x-acc-b>div{overflow:hidden}
+.x-acc-b p{margin:0;padding:0 12px 10px;color:var(--text-tertiary)}
+.x-card{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md);padding:var(--space-3);width:100%;display:flex;flex-direction:column;gap:8px;min-height:84px}
+.x-real[data-state=open]{animation:m-fade-in 150ms var(--ease-out) both}
+.x-list{width:100%;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md);overflow:hidden}
+.x-li{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 10px;border-bottom:1px solid var(--border-tertiary);color:var(--text-secondary)}
+.x-li:last-child{border-bottom:0}
+.x-li.x-new{animation:x-hl 1000ms var(--ease-in) both}
+.x-li.x-gone{animation:m-fade-out 150ms var(--ease-in) both}
+@keyframes x-hl{from{background:var(--bg-brand-primary)}to{background:var(--bg-primary)}}
+.x-tip-wrap{position:relative;display:inline-block}
+.x-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--bg-primary-solid);color:var(--text-on-brand);border-radius:var(--radius-md);padding:4px 8px;pointer-events:none}
+.x-tip[data-state=open]{animation:x-tip-in 120ms var(--ease-out) both}
+.x-tip[data-state=closed]{animation:m-fade-out 80ms var(--ease-in) both}
+@keyframes x-tip-in{from{opacity:0;transform:translate(-50%,4px)}}
+.x-sb{display:flex;width:100%;height:100%;gap:0;border:1px solid var(--border-secondary);border-radius:var(--radius-md);overflow:hidden;background:var(--bg-secondary)}
+.x-side{width:150px;background:var(--bg-tertiary);border-right:1px solid var(--border-secondary);padding:8px;display:flex;flex-direction:column;gap:4px;transition:width 200ms var(--ease-in-out);overflow:hidden}
+.x-sb[data-collapsed=true] .x-side{width:44px}
+.x-ni{display:flex;align-items:center;gap:10px;height:28px;padding:0 6px;border-radius:var(--radius-md);color:var(--text-secondary);white-space:nowrap}
+.x-ni.on{background:var(--bg-primary);color:var(--text-brand);font-weight:500;border:1px solid var(--border-primary)}
+.x-ni span{transition:opacity 100ms ease}
+.x-sb[data-collapsed=true] .x-ni span{opacity:0}
+.x-main{flex:1;padding:10px;color:var(--text-tertiary)}
+.x-prog{width:100%;height:6px;border-radius:var(--radius-full);background:var(--bg-quaternary);overflow:hidden}
+.x-prog i{display:block;height:100%;width:100%;background:var(--bg-brand-solid);transform-origin:left;transform:scaleX(0);transition:transform 200ms var(--ease-in-out)}
+.rm *,.rm *::before,.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.x-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4) var(--space-4) 0}
+.x-bar label{display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+<div class="x-bar"><span class="m-t3">Enter is ease-out, exit is ease-in and shorter. Only opacity and transform move, except collapsible sections.</span>
+<label><input type="checkbox" id="rm"> Preview reduced motion</label></div>
+<div class="m-demos" id="demos">
+
+<div class="m-demo"><span class="m-t3">Hover and press · 100ms</span><div class="m-mstage x-center">
+<button type="button" class="m-btn m-btn--primary x-press">Save changes</button>
+<button type="button" class="m-btn m-btn--secondary x-press">Cancel</button>
+<span class="x-hint">Background one step darker; press scales to .98. Focus rings never animate.</span>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Toggle · knob 150ms ease-in-out</span><div class="m-mstage x-center">
+<div style="display:flex;align-items:center;gap:10px"><button type="button" class="x-sw" role="switch" aria-checked="true" aria-label="Email alerts" data-sw><i></i></button><span class="m-t2">Email alerts</span></div>
+<div style="display:flex;align-items:center;gap:10px"><button type="button" class="x-sw" role="switch" aria-checked="false" aria-label="SMS alerts" data-sw><i></i></button><span class="m-t2">SMS alerts</span></div>
+<span class="x-hint">Track color 100ms, knob slides 150ms.</span>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Tooltip · 500ms delay, 120ms in, 80ms out</span><div class="m-mstage x-center" style="justify-content:center;align-items:center">
+<span class="x-tip-wrap"><button type="button" class="m-btn m-btn--secondary m-btn--icon" aria-describedby="tp1" id="tb1"><svg class="m-icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21h8"/> <path d="m15 5 4 4"/> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></button><span class="x-tip" id="tp1" role="tooltip" hidden data-ms="80">Edit location</span></span>
+<span class="x-hint" style="text-align:center">Hover or focus the button.</span>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Menu · 120ms in, 80ms out</span><div class="m-mstage">
+<button type="button" class="m-btn m-btn--secondary" data-mo="toggle:m1" aria-haspopup="menu">Export <svg class="m-icon" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="m-menu m-float" id="m1" hidden data-ms="80" role="menu" aria-label="Export"><div class="m-mi m-mi--hover" role="menuitem">CSV</div><div class="m-mi" role="menuitem">PDF</div><div class="m-mi" role="menuitem">Excel</div></div>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Dialog · 200ms in, 150ms out</span><div class="m-mstage">
+<button type="button" class="m-btn m-btn--secondary" data-mo="open:d1">Open dialog</button>
+<div class="m-ov" id="d1" hidden data-ms="150"><div class="m-dlg m-mp" role="dialog" aria-label="Edit location" style="width:min(240px,90%);margin:0"><div class="m-dlg-h"><h4>Edit location</h4></div><div class="m-dlg-b">Fade, rise 8px and scale from .96. Quick fade out. Never slides.</div><div class="m-dlg-f"><button type="button" class="m-btn m-btn--secondary" data-mo="close:d1">Cancel</button><button type="button" class="m-btn m-btn--primary" data-mo="close:d1">Save</button></div></div></div>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Slide panel · 250ms in, 200ms out</span><div class="m-mstage">
+<button type="button" class="m-btn m-btn--secondary" data-mo="open:s1">Open panel</button>
+<div class="m-ov m-right" id="s1" hidden data-ms="200"><div class="m-side m-mp" role="dialog" aria-label="Details"><div style="display:flex;justify-content:space-between;align-items:center"><b class="m-t1 m-600">Details</b><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Close" data-mo="close:s1"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div><span class="m-t3">Slides in from the edge it lives on, out faster.</span></div></div>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Toast · 200ms in, 150ms out, 4s</span><div class="m-mstage">
+<button type="button" class="m-btn m-btn--secondary" data-mo="open:t1">Show toast</button>
+<div class="m-toast" id="t1" hidden data-ms="150" data-auto="4000" role="status">Location saved</div>
+<span class="x-hint" style="display:block;margin-top:12px">Pauses while hovered. Errors never auto-dismiss.</span>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Tabs · content fade 120ms</span><div class="m-mstage" style="padding:12px">
+<div class="x-tabs" role="tablist"><button type="button" class="x-tab" role="tab" aria-selected="true" data-tab="0">Overview</button><button type="button" class="x-tab" role="tab" aria-selected="false" data-tab="1">Inspections</button><button type="button" class="x-tab" role="tab" aria-selected="false" data-tab="2">Notes</button></div>
+<div class="x-panel" id="tp" role="tabpanel" data-state="open"><span class="m-t2">Overview: 128 locations, 3 regions.</span></div>
+<span class="x-hint" style="display:block;margin-top:8px">The underline moves instantly. Content never slides.</span>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Collapse · 200ms open, 150ms close</span><div class="m-mstage">
+<div class="x-acc" data-open="false"><button type="button" class="x-acc-h" aria-expanded="false" data-acc>Address<svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><div class="x-acc-b"><div><p>2201 Bow Valley Trail, Canmore, AB. Height animates through grid rows, the chevron rotates 90°.</p></div></div></div>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Loading → content · 150ms crossfade</span><div class="m-mstage">
+<div class="x-card" id="lc" aria-busy="true"><div class="m-sk" style="width:60%"></div><div class="m-sk" style="width:90%"></div><div class="m-sk" style="width:40%"></div></div>
+<div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button type="button" class="m-btn m-btn--secondary m-btn--sm" data-load>Load</button><span class="x-hint">Skeleton keeps the space; no jump.</span></div>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Progress · scaleX, 200ms per step</span><div class="m-mstage x-center">
+<span class="m-t2" id="pl">Importing 240 rows… 0%</span>
+<div class="x-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="pl"><i id="pi"></i></div>
+<div class="m-bar" style="width:100%" aria-hidden="true"><i></i></div>
+<button type="button" class="m-btn m-btn--secondary m-btn--sm" data-prog>Run import</button>
+</div></div>
+
+<div class="m-demo"><span class="m-t3">Rows · new highlight 1s, removal 150ms</span><div class="m-mstage">
+<div class="x-list" id="rows"><div class="x-li">Cochrane<button type="button" class="m-btn m-btn--ghost m-btn--xs" data-del>Remove</button></div><div class="x-li">Canmore<button type="button" class="m-btn m-btn--ghost m-btn--xs" data-del>Remove</button></div></div>
+<div style="margin-top:10px"><button type="button" class="m-btn m-btn--secondary m-btn--sm" data-add>Add location</button></div>
+</div></div>
+
+</div>
+<script>
+(function(){
+function hide(el){if(el.hidden||el.dataset.state==='closed')return;el.dataset.state='closed';clearTimeout(el._t);setTimeout(function(){if(el.dataset.state==='closed')el.hidden=true},+el.dataset.ms||150)}
+function show(el){el.hidden=false;el.dataset.state='open';if(el.dataset.auto){clearTimeout(el._t);el._t=setTimeout(function(){if(!el.matches(':hover'))hide(el);else el.addEventListener('mouseleave',function f(){el.removeEventListener('mouseleave',f);hide(el)})},+el.dataset.auto)}}
+var names=['Banff','Airdrie','Okotoks','Red Deer','Lethbridge','Calgary NW'],ni=0;
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-mo]');
+ if(b){var a=b.dataset.mo.split(':'),el=document.getElementById(a[1]);if(a[0]==='open')show(el);else if(a[0]==='close')hide(el);else{if(el.hidden||el.dataset.state==='closed')show(el);else hide(el)}return}
+ var s=e.target.closest('[data-sw]');if(s){s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true');return}
+ var t=e.target.closest('[data-tab]');if(t){document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',x===t)});var p=document.getElementById('tp');var txt=['Overview: 128 locations, 3 regions.','Inspections: 14 due this week.','Notes: 2 new since Monday.'][+t.dataset.tab];p.removeAttribute('data-state');void p.offsetWidth;p.innerHTML='<span class="m-t2">'+txt+'</span>';p.dataset.state='open';return}
+ var ac=e.target.closest('[data-acc]');if(ac){var w=ac.parentElement,o=w.dataset.open!=='true';w.dataset.open=o;ac.setAttribute('aria-expanded',o);return}
+ var sb=e.target.closest('[data-sb]');if(sb){var x=sb.closest('.x-sb'),c=x.dataset.collapsed!=='true';x.dataset.collapsed=c;sb.textContent=c?'Expand':'Collapse';return}
+ var ld=e.target.closest('[data-load]');if(ld){var lc=document.getElementById('lc');if(lc.getAttribute('aria-busy')==='true'){setTimeout(function(){lc.setAttribute('aria-busy','false');lc.innerHTML='<div class="x-real" data-state="open" style="display:flex;flex-direction:column;gap:4px"><b class="m-t1 m-600">Cochrane</b><span class="m-t2">Inspection score 87.2</span><span class="m-t3">Updated 2 hours ago</span></div>';ld.textContent='Reset'},600)}else{lc.setAttribute('aria-busy','true');lc.innerHTML='<div class="m-sk" style="width:60%"></div><div class="m-sk" style="width:90%"></div><div class="m-sk" style="width:40%"></div>';ld.textContent='Load'}return}
+ var pr=e.target.closest('[data-prog]');if(pr){var v=0,pi=document.getElementById('pi'),pl=document.getElementById('pl'),bar=pi.parentElement;pr.disabled=true;var iv=setInterval(function(){v=Math.min(100,v+20);pi.style.transform='scaleX('+(v/100)+')';bar.setAttribute('aria-valuenow',v);pl.textContent=(v<100?'Importing 240 rows… ':'Imported 240 rows · ')+v+'%';if(v>=100){clearInterval(iv);setTimeout(function(){pr.disabled=false;pi.style.transform='scaleX(0)';pl.textContent='Importing 240 rows… 0%'},1600)}},400);return}
+ var ad=e.target.closest('[data-add]');if(ad){var r=document.createElement('div');r.className='x-li x-new';r.innerHTML=names[ni++%names.length]+'<button type="button" class="m-btn m-btn--ghost m-btn--xs" data-del>Remove</button>';var L=document.getElementById('rows');if(L.children.length>=4)L.removeChild(L.lastElementChild);L.insertBefore(r,L.firstChild);return}
+ var dl=e.target.closest('[data-del]');if(dl){var row=dl.closest('.x-li');row.classList.remove('x-new');row.classList.add('x-gone');setTimeout(function(){row.remove()},150);return}
+});
+var tip=document.getElementById('tp1'),btn=document.getElementById('tb1'),tt;
+function tipOn(){clearTimeout(tt);tt=setTimeout(function(){show(tip)},500)}function tipOff(){clearTimeout(tt);hide(tip)}
+btn.addEventListener('mouseenter',tipOn);btn.addEventListener('mouseleave',tipOff);btn.addEventListener('focus',function(){clearTimeout(tt);show(tip)});btn.addEventListener('blur',tipOff);
+document.getElementById('rm').addEventListener('change',function(){document.body.classList.toggle('rm',this.checked)});
+})();
+</script>
+</body>
+</html>

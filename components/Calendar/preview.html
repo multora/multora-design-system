@@ -1,0 +1,28 @@
+<!-- @dsCard group="Data" height=620 subtitle="Dated items on a month grid" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Calendar</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.x-lbl{color:var(--text-quaternary)}.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+
+.x-cal{border:1px solid var(--border-secondary);border-radius:var(--radius-md);overflow:hidden;background:var(--bg-primary);max-width:720px}
+.x-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;box-sizing:border-box;padding:8px 16px;border-bottom:1px solid var(--border-secondary)}
+.x-ct{font-size:16px;font-weight:600;color:var(--text-primary);margin:0}
+.x-wd,.x-gr{display:grid;grid-template-columns:repeat(7,1fr)}.x-wd{border-bottom:1px solid var(--border-secondary)}.x-wd div{padding:8px 0;text-align:center;font-size:12px;font-weight:500;color:var(--text-tertiary)}
+.x-c{min-height:76px;display:flex;flex-direction:column;gap:4px;padding:6px;border-right:1px solid var(--border-tertiary);border-bottom:1px solid var(--border-tertiary);background:var(--bg-primary);box-sizing:border-box;min-width:0}
+.x-c:nth-child(7n){border-right:0}.x-we{background:var(--bg-secondary_subtle,var(--bg-secondary))}.x-out{background:var(--bg-secondary)}
+.x-d{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:9999px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-secondary)}.x-out .x-d{color:var(--text-quaternary)}
+.x-today{background:var(--bg-brand-solid);color:var(--text-on-brand)!important;font-weight:600}
+.x-ev{display:block;width:100%;box-sizing:border-box;border-radius:var(--radius-md);padding:2px 6px;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg-tertiary);color:var(--text-secondary)}
+.x-ev.x-b{background:var(--bg-brand-primary);color:var(--text-brand)}.x-ev.x-w{background:var(--bg-warning-primary);color:var(--text-warning)}
+.x-more{font-size:12px;color:var(--text-tertiary);padding:0 6px}
+
+</style>
+</head>
+<body>
+<div class="x-wrap"><section class="x-cal" aria-label="Calendar">
+<div class="x-ch"><h2 class="x-ct">March 2027</h2><div class="x-row"><button type="button" class="m-btn m-btn--secondary m-btn--sm">Today</button><span style="display:flex"><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Previous month"><svg class="m-icon" width="16" height="16" style="width:16px;height:16px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Next month"><svg class="m-icon" width="16" height="16" style="width:16px;height:16px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></span></div></div>
+<div class="x-wd" aria-hidden="true"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div><div class="x-gr"><div class="x-c x-out"><span class="x-d">28</span></div><div class="x-c"><span class="x-d">1</span></div><div class="x-c"><span class="x-d">2</span></div><div class="x-c"><span class="x-d">3</span><span class="x-ev x-b">Food safety audit</span></div><div class="x-c"><span class="x-d">4</span></div><div class="x-c"><span class="x-d">5</span></div><div class="x-c x-we"><span class="x-d">6</span></div><div class="x-c x-we"><span class="x-d">7</span></div><div class="x-c"><span class="x-d">8</span><span class="x-ev x-w">Period close</span></div><div class="x-c"><span class="x-d">9</span></div><div class="x-c"><span class="x-d x-today">10</span><span class="x-ev ">Opening plan review</span><span class="x-ev x-b">Food safety audit</span><span class="x-ev ">Allergen training</span><span class="x-more">+2 more</span></div><div class="x-c"><span class="x-d">11</span></div><div class="x-c"><span class="x-d">12</span></div><div class="x-c x-we"><span class="x-d">13</span></div><div class="x-c x-we"><span class="x-d">14</span></div><div class="x-c"><span class="x-d">15</span></div><div class="x-c"><span class="x-d">16</span><span class="x-ev x-b">Food safety audit</span></div><div class="x-c"><span class="x-d">17</span></div><div class="x-c"><span class="x-d">18</span></div><div class="x-c"><span class="x-d">19</span></div><div class="x-c x-we"><span class="x-d">20</span></div><div class="x-c x-we"><span class="x-d">21</span></div><div class="x-c"><span class="x-d">22</span><span class="x-ev ">Allergen training</span></div><div class="x-c"><span class="x-d">23</span></div><div class="x-c"><span class="x-d">24</span></div><div class="x-c"><span class="x-d">25</span></div><div class="x-c"><span class="x-d">26</span></div><div class="x-c x-we"><span class="x-d">27</span></div><div class="x-c x-we"><span class="x-d">28</span></div><div class="x-c"><span class="x-d">29</span></div><div class="x-c"><span class="x-d">30</span></div><div class="x-c"><span class="x-d">31</span><span class="x-ev x-w">Period close</span></div><div class="x-c x-out"><span class="x-d">1</span></div><div class="x-c x-out"><span class="x-d">2</span></div><div class="x-c x-out"><span class="x-d">3</span></div></div></section>
+<span class="x-lbl">Cells are shortened here; in the app they're at least 128px tall.</span></div>
+</body>
+</html>

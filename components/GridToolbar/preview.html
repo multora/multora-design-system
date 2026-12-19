@@ -1,0 +1,74 @@
+<!-- @dsCard group="Data" height=260 subtitle="The bar above every grid" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>GridToolbar</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-tb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 12px;border-bottom:1px solid var(--border-secondary)}
+.x-search{display:flex;min-width:0;align-items:center;gap:8px;width:320px;max-width:100%;box-sizing:border-box;padding-left:10px;border:1px solid var(--border-primary);border-radius:var(--radius-md);background:var(--bg-primary);color:var(--text-primary)}
+.x-search:focus-within{box-shadow:inset 0 0 0 2px var(--border-brand)}
+.x-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.x-sic{flex:none;width:17px;height:17px;color:var(--text-quaternary)}
+.x-search input{display:block;flex:1;min-width:0;border:0;padding:0;background:transparent;font:inherit;line-height:24px;color:var(--text-primary);outline:0}
+.x-search input::placeholder{color:var(--text-placeholder)}
+.x-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.x-fwrap{flex:none;border-left:1px solid var(--border-secondary)}
+.x-fbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 10px;border:1px solid transparent;border-radius:var(--radius-md);background:transparent;font:inherit;font-weight:500;color:var(--text-primary);cursor:pointer;white-space:nowrap;transition:background-color 100ms linear,color 100ms linear}
+.x-fbtn svg{width:14px;height:14px;flex:none}
+.x-fbtn:hover{background:var(--bg-secondary_hover);color:var(--text-primary)}
+.x-fbtn:active,.x-fbtn[aria-expanded=true]{background:var(--bg-quaternary)}
+.x-fbtn[aria-pressed=true]{background:var(--bg-brand-primary);color:var(--text-brand)}
+.x-fbtn:focus-visible{outline:2px solid var(--border-brand);outline-offset:2px}
+.x-right{display:flex;align-items:center;gap:8px}
+.x-addsplit{position:relative;display:inline-flex}
+.x-ob{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px;border:1px solid var(--border-primary);border-radius:var(--radius-md) 0 0 var(--radius-md);background:var(--bg-primary);font:inherit;font-weight:500;color:var(--text-primary);cursor:pointer;white-space:nowrap;transition:background-color 100ms linear}
+.x-ob svg{width:14px;height:14px;flex:none}
+.x-ob:hover{background:var(--bg-secondary_hover)}.x-ob:active{background:var(--bg-quaternary)}
+.x-ob:focus-visible{z-index:1;outline:2px solid var(--border-brand);outline-offset:2px}
+.x-ob--chev{width:24px;padding:0;margin-left:-1px;border-radius:0 var(--radius-md) var(--radius-md) 0}
+.x-ob--chev svg{width:12px;height:12px}
+.x-sep{width:1px;height:20px;background:var(--border-secondary)}
+.x-pane{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:0;background:none;cursor:pointer;border-radius:var(--radius-md)}
+.x-pane:focus-visible{outline:2px solid var(--border-brand);outline-offset:2px}
+.x-track{position:relative;display:flex;width:40px;height:12px;box-sizing:border-box;border:1px solid var(--border-primary);border-radius:4px;background:var(--bg-quaternary);transition:background-color 150ms var(--ease-in-out)}
+.x-knob{position:absolute;top:-9px;left:-8px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-md);background:var(--bg-primary);color:var(--text-quaternary);box-shadow:0 1px 3px rgba(10,13,18,.1),0 1px 2px -1px rgba(10,13,18,.1);transition:left 150ms var(--ease-in-out),color 150ms var(--ease-in-out)}
+.x-eye{width:16px;height:16px}
+.x-pane[aria-checked=true] .x-track{background:var(--bg-brand-secondary);border-color:var(--border-brand)}
+.x-pane[aria-checked=true] .x-knob{left:18px;color:var(--text-brand)}
+.x-del{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:var(--radius-md);background:none;color:var(--text-quaternary);cursor:pointer}
+.x-del:hover{background:var(--bg-error-primary);color:var(--text-error)}
+.x-del:focus-visible{outline:2px solid var(--border-brand);outline-offset:2px}
+.x-cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:var(--radius-full);background:var(--bg-brand-solid);color:var(--text-on-brand);font-variant-numeric:tabular-nums}
+.x-fchip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 8px;border-radius:var(--radius-sm);background:var(--bg-tertiary);color:var(--text-secondary)}
+.x-fchip button{display:grid;place-items:center;width:18px;height:18px;border:0;padding:0;background:none;color:var(--fg-tertiary);border-radius:var(--radius-sm);cursor:pointer}
+.x-split{display:inline-flex}.x-split .m-btn:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}.x-split .m-btn:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0;border-left:0}
+.x-sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:var(--bg-brand-primary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div class="x-panel">
+<div class="x-tb">
+<div class="x-row" style="gap:8px"><div class="x-search"><label class="x-sr" for="gt-search">Search</label><svg aria-hidden="true" class="x-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg><input type="search" id="gt-search" name="search" placeholder="Search" aria-label="Search locations"><div class="x-fwrap"><button type="button" class="x-fbtn" aria-haspopup="dialog" aria-expanded="false" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20"/> <path d="M6 12h12"/> <path d="M9 19h6"/></svg>Filter</button></div></div>
+</div>
+<div class="x-right" role="group" aria-label="Grid actions">
+<div class="x-addsplit" role="group" aria-label="Add location"><button type="button" class="x-ob"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/> <path d="M12 5v14"/></svg>Add</button><button type="button" class="x-ob x-ob--chev" aria-label="More add options" aria-haspopup="menu" aria-expanded="false"><svg style="width:12px;height:12px;opacity:.7" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<span class="x-sep" aria-hidden="true"></span>
+<button type="button" class="x-pane" role="switch" aria-checked="false" aria-label="Show detail pane"><span class="x-track"><span class="x-knob"><svg class="x-eye" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/> <circle cx="12" cy="12" r="3"/></svg></span></span></button>
+<span class="x-sep" aria-hidden="true"></span>
+<button type="button" class="x-del" aria-label="Delete selected"><svg aria-hidden="true" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+</div>
+</div>
+<div class="x-sel"><span class="m-t2" style="font-weight:500">3 selected</span><button type="button" class="m-btn m-btn--ghost m-btn--xs">Move to region</button><button type="button" class="m-btn m-btn--ghost m-btn--xs">Export</button><button type="button" class="m-btn m-btn--ghost m-btn--xs" style="color:var(--text-error)">Deactivate</button><button type="button" class="m-btn m-btn--ghost m-btn--xs" style="margin-left:auto">Clear</button></div>
+</div>
+<span class="x-lbl">Left: one search field with the Filter button attached (320px). No chips: the Filter half turns brand when filters are applied. Right: Add split, a divider, the detail-pane switch, a divider, Delete (only while rows are selected). With rows selected, a bulk bar replaces nothing and sits under the toolbar.</span>
+</div>
+
+<script>document.querySelectorAll(".x-pane").forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-checked",b.getAttribute("aria-checked")!=="true")})})</script>
+</body>
+</html>

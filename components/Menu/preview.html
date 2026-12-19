@@ -1,0 +1,37 @@
+<!-- @dsCard group="Overlays" height=330 subtitle="Triggers, then three menu patterns" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Menu</title></head>
+<body>
+<div class="m-row" style="gap:20px">
+<span class="m-col" style="padding:0;gap:4px"><span class="m-t3">Value picker</span><button type="button" class="m-btn m-btn--secondary">All statuses <svg class="m-icon" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span>
+<span class="m-col" style="padding:0;gap:4px"><span class="m-t3">Row actions</span><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Row actions"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/></svg></button></span>
+<span class="m-col" style="padding:0;gap:4px"><span class="m-t3">Open</span><button type="button" class="m-btn m-btn--secondary" aria-expanded="true" style="background:var(--bg-quaternary)">Export <svg class="m-icon" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span>
+<span class="m-col" style="padding:0;gap:4px"><span class="m-t3">Split</span><span class="m-split"><button type="button" class="m-btn m-btn--secondary">Add</button><button type="button" class="m-btn m-btn--secondary" aria-label="More add options"><svg class="m-icon" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></span></span>
+</div>
+<div class="m-row" style="align-items:flex-start;padding-top:0">
+<div class="m-menu" role="menu" aria-label="Row actions">
+<div class="m-mi m-mi--hover" role="menuitem"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></svg>Edit<span class="m-k">Ctrl E</span></div>
+<div class="m-mi" role="menuitem"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Duplicate</div>
+<div class="m-mi m-mi--off" role="menuitem" aria-disabled="true"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg>Move to…</div>
+<div class="m-msep"></div>
+<div class="m-mi m-mi--danger" role="menuitem"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</div>
+</div>
+<div class="m-menu" role="menu" aria-label="View options">
+<div class="m-ml">Region</div>
+<div class="m-mi" role="menuitemradio" aria-checked="true">All regions<svg class="m-icon" style="margin-left:auto;color:var(--text-brand)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<div class="m-mi" role="menuitemradio" aria-checked="false">GTA Central</div>
+<div class="m-msep"></div>
+<div class="m-ml">Sort by</div>
+<div class="m-mi" role="menuitemradio" aria-checked="true">Recently updated<svg class="m-icon" style="margin-left:auto;color:var(--text-brand)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<div class="m-mi" role="menuitemradio" aria-checked="false">Name</div>
+</div>
+<div class="m-menu" role="menu" aria-label="Grid settings">
+<div class="m-mi" role="menuitemcheckbox" aria-checked="true">Show archived<svg class="m-icon" style="margin-left:auto;color:var(--text-brand)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<div class="m-mi" role="menuitemcheckbox" aria-checked="false">Show hidden columns</div>
+<div class="m-msep"></div>
+<div class="m-mi m-mi--hover" role="menuitem" aria-haspopup="menu">Export as<svg class="m-icon" style="margin-left:auto" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+</div>
+</div>
+</body>
+</html>

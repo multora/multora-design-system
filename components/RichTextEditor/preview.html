@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=400 subtitle="For formatted content only" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>RichTextEditor</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.x-lbl{color:var(--text-quaternary)}.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+
+.x-rte{max-width:640px}
+.x-tb{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--border-secondary);border-bottom:0}
+.x-tool{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:0;border-radius:var(--radius-md);background:none;color:var(--text-quaternary);cursor:pointer}
+.x-tool:hover{background:var(--bg-primary_hover);color:var(--text-primary)}
+.x-sep{width:1px;height:20px;background:var(--border-secondary)}
+.x-fmt{height:32px;padding:0 8px;border:1px solid var(--border-primary);border-radius:var(--radius-md);background:var(--bg-primary);font:inherit;color:var(--text-secondary)}
+.x-ed{min-height:160px;padding:16px 20px;border:1px solid var(--border-primary);background:var(--bg-primary);line-height:28px;color:var(--text-primary)}
+.x-ed h3{margin:0 0 4px;font-size:18px;line-height:28px;font-weight:600}.x-ed ul{margin:0;padding-left:24px}.x-ed a{color:var(--text-brand)}
+.x-cnt{margin-top:8px;color:var(--text-tertiary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap"><div class="x-rte">
+<div class="x-tb" role="toolbar" aria-label="Formatting"><select class="x-fmt" aria-label="Block format"><option>Paragraph</option><option>Heading 2</option><option>Heading 3</option></select><span class="x-sep"></span><button type="button" class="x-tool" aria-label="Bold"><svg class="m-icon" width="16" height="16" style="width:16px;height:16px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></button><button type="button" class="x-tool" aria-label="Italic"><svg class="m-icon" width="16" height="16" style="width:16px;height:16px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="10" y1="4" y2="4"/> <line x1="14" x2="5" y1="20" y2="20"/> <line x1="15" x2="9" y1="4" y2="20"/></svg></button><button type="button" class="x-tool" aria-label="Bulleted list"><svg class="m-icon" width="16" height="16" style="width:16px;height:16px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/> <path d="M3 12h.01"/> <path d="M3 19h.01"/> <path d="M8 5h13"/> <path d="M8 12h13"/> <path d="M8 19h13"/></svg></button><button type="button" class="x-tool" aria-label="Link"><svg class="m-icon" width="16" height="16" style="width:16px;height:16px;flex:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><span class="x-sep"></span><button type="button" class="m-btn m-btn--secondary m-btn--sm" style="margin-left:auto"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px;flex:none;color:var(--text-brand)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg>Generate</button></div>
+<div class="x-ed" role="textbox" aria-multiline="true" aria-label="Lesson content"><h3>Opening checklist</h3><ul><li>Check walk-in cooler temperature and log it</li><li>Confirm the allergen board is current</li></ul>See the <a href="#">food safety guide</a> for details.</div>
+<div class="x-cnt">840 characters left</div>
+</div></div>
+</body>
+</html>

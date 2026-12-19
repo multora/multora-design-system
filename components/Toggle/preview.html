@@ -1,0 +1,33 @@
+<!-- @dsCard group="Forms" height=260 subtitle="Switches for settings that apply immediately" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Toggle</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-set{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid var(--border-tertiary)}
+.x-set:last-child{border-bottom:0}
+.x-sl{display:flex;flex-direction:column}.x-st{color:var(--text-primary);font-weight:500}.x-st.x-off{color:var(--text-disabled)}.x-sd{color:var(--text-tertiary)}
+.x-sw{position:relative;flex:none;width:36px;height:20px;border-radius:var(--radius-full);border:0;padding:0;background:var(--bg-quaternary);cursor:pointer;transition:background-color 100ms ease}
+.x-sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:var(--radius-full);background:var(--bg-primary);box-shadow:var(--shadow-xs);transition:transform 150ms var(--ease-in-out)}
+.x-sw[aria-checked=true]{background:var(--bg-brand-solid)}.x-sw[aria-checked=true] i{transform:translateX(16px)}
+.x-sw:disabled{opacity:.5;cursor:not-allowed}
+.x-sw:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<div class="x-wrap" style="max-width:560px">
+<div class="x-panel" style="padding:4px 16px">
+<div class="x-set"><span class="x-sl"><span class="x-st" id="s1">Email alerts</span><span class="x-sd">Send a summary when an inspection is overdue.</span></span><button type="button" class="x-sw" role="switch" aria-checked="true" aria-labelledby="s1"><i></i></button></div>
+<div class="x-set"><span class="x-sl"><span class="x-st" id="s2">Share scores with franchisees</span><span class="x-sd">Franchisees see their own locations' composite score.</span></span><button type="button" class="x-sw" role="switch" aria-checked="false" aria-labelledby="s2"><i></i></button></div>
+<div class="x-set"><span class="x-sl"><span class="x-st x-off" id="s3">Single sign-on</span><span class="x-sd">Available on the Enterprise plan.</span></span><button type="button" class="x-sw" role="switch" aria-checked="false" aria-labelledby="s3" disabled><i></i></button></div>
+</div>
+<span class="x-lbl">36×20 track, 16px knob. On: bg-brand-solid. The label is on the left, the switch on the right, and the change saves at once.</span>
+</div>
+<script>document.querySelectorAll('.x-sw:not(:disabled)').forEach(function(b){b.onclick=function(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')}})</script>
+</body>
+</html>

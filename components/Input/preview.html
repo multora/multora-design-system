@@ -1,0 +1,19 @@
+<!-- @dsCard group="Forms" height=360 subtitle="Label tier 3, value tier 1" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Input</title></head>
+<body>
+<div class="m-col" style="max-width:520px">
+<div class="m-attach">
+<label class="m-input" style="width:248px"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg><input aria-label="Search" placeholder="Search"></label>
+<button type="button" class="m-btn m-btn--secondary"><svg class="m-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20"/> <path d="M6 12h12"/> <path d="M9 19h6"/></svg>Filter</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="m-field"><label for="i1">Location name</label><span class="m-input"><input id="i1" value="Oakville"></span><span class="m-hint">Shown on scorecards and audits.</span></div>
+<div class="m-field"><label for="i2">Phone</label><span class="m-input m-input--error"><input id="i2" placeholder="+1 (905) 555-0100"></span><span class="m-hint m-hint--error">Enter a phone number.</span></div>
+</div>
+<div class="m-field" style="max-width:200px"><label for="i3">Status</label><span class="m-input"><select id="i3"><option>All statuses</option><option>Published</option><option>Draft</option></select></span></div>
+<div class="m-field" style="max-width:520px"><label for="i4">Description</label><textarea id="i4" rows="3" style="box-sizing:border-box;width:100%;min-height:80px;padding:8px 10px;border:1px solid var(--border-primary);border-radius:var(--radius-md);background:var(--bg-primary);box-shadow:var(--shadow-xs);font:inherit;line-height:20px;color:var(--text-primary);resize:vertical">Fast-casual Mediterranean store in the Port Credit village. Patio open May to September.</textarea><span class="m-hint">412 characters left</span></div>
+</div>
+</body>
+</html>

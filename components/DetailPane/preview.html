@@ -1,0 +1,77 @@
+<!-- @dsCard group="Layout" height=630 subtitle="Reader view shows the pane; table view opens a dialog" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>DetailPane</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.x-lbl{color:var(--text-quaternary)}
+.x-scene{position:relative;overflow:hidden;border:1px solid var(--border-secondary);border-radius:var(--radius-md);background:var(--bg-primary);min-height:520px;display:flex;flex-direction:column}
+.x-gh,.x-gr{cursor:default;display:grid;grid-template-columns:20px 1.2fr 1fr 1fr;align-items:center;gap:8px;padding:0 16px}
+.x-gh{height:40px;color:var(--text-tertiary);font-weight:500;font-size:12px;border-bottom:1px solid var(--border-secondary)}
+.x-gr{height:40px;color:var(--text-secondary);border-bottom:1px solid var(--border-tertiary)}
+.x-gr.x-on{background:var(--bg-brand-secondary)}
+.x-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg-overlay);animation:m-fade-in 150ms var(--ease-out) both}
+.x-dlg{width:100%;max-width:512px;display:flex;flex-direction:column;max-height:100%;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);overflow:hidden;animation:m-dialog-in 200ms var(--ease-out) both}
+.x-dh{display:flex;align-items:center;gap:12px;min-height:64px;box-sizing:border-box;padding:12px 16px}
+.x-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-md);background:var(--bg-tertiary);color:var(--fg-tertiary)}
+.x-tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.x-tt h2{margin:0;font-family:"Inter Tight",var(--font-sans);font-size:16px;line-height:24px;font-weight:600;color:var(--text-primary)}
+.x-tt span{font-size:12px;line-height:18px;color:var(--text-tertiary)}
+.x-nav{display:flex;gap:2px;align-items:center}
+.x-dt{display:flex;padding:0 4px;border-bottom:1px solid var(--border-secondary)}
+.x-dt .m-tab{cursor:pointer}
+.x-body{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.x-dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:12px 8px}
+.x-dl dt{font-size:12px;line-height:20px;font-weight:500;color:var(--text-tertiary)}.x-dl dd{margin:0;color:var(--text-secondary)}
+.x-sec{padding-top:12px;border-top:1px solid var(--border-tertiary);font-weight:500;color:var(--text-primary)}
+.x-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;background:var(--bg-secondary);border-top:1px solid var(--border-secondary)}
+
+.x-tb{display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;box-sizing:border-box;padding:0 12px 0 16px;border-bottom:1px solid var(--border-secondary)}
+.x-tb span{color:var(--text-tertiary);font-size:12px;font-weight:500}
+.x-main{flex:1;display:flex;min-height:0}
+.x-grid{flex:1;min-width:0}
+.x-grid .x-gr{cursor:pointer}.x-grid .x-gr:hover{background:var(--bg-primary_hover)}.x-grid .x-gr.x-on{background:var(--bg-brand-secondary)}
+.x-pane{flex:none;width:300px;display:flex;flex-direction:column;border-left:1px solid var(--border-secondary);background:var(--bg-primary)}
+.x-pane .x-dl{grid-template-columns:96px 1fr}
+.x-scene[data-view="table"] .x-pane{display:none}
+.x-ov[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div class="x-scene" data-view="reader">
+<div class="x-tb"><span>6 locations</span><button type="button" class="m-btn m-btn--secondary m-btn--sm js-toggle" aria-pressed="true">Show detail pane: on</button></div>
+<div class="x-main">
+<div class="x-grid" role="grid"><div class="x-gh"><span></span><span>Location</span><span>City</span><span>Region</span></div><div class="x-gr"><span class="m-dot m-dot--success"></span><span class="m-t1" style="font-weight:500">Port Credit</span><span>Mississauga</span><span>Peel</span></div><div class="x-gr"><span class="m-dot m-dot--success"></span><span class="m-t1" style="font-weight:500">Square One</span><span>Mississauga</span><span>Peel</span></div><div class="x-gr"><span class="m-dot m-dot--error"></span><span class="m-t1" style="font-weight:500">Bramalea</span><span>Brampton</span><span>Peel</span></div><div class="x-gr"><span class="m-dot m-dot--success"></span><span class="m-t1" style="font-weight:500">Erin Mills</span><span>Mississauga</span><span>Peel</span></div><div class="x-gr"><span class="m-dot m-dot--success"></span><span class="m-t1" style="font-weight:500">Oakville Kerr</span><span>Oakville</span><span>Halton</span></div><div class="x-gr"><span class="m-dot m-dot--success"></span><span class="m-t1" style="font-weight:500">Burlington Brant</span><span>Burlington</span><span>Halton</span></div></div>
+<aside class="x-pane" aria-labelledby="dp-p"><div class="x-dh"><span class="x-av"><svg class="m-icon " width="18" height="18" style="width:18px;height:18px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></span><div class="x-tt"><h2 id="dp-p" class="js-name">Square One</h2><span class="js-ctx">#1053 · Peel · Open</span></div><div class="x-nav"><button type="button" class="m-btn m-btn--secondary m-btn--sm">Edit</button><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="More actions"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/> <circle cx="19" cy="5" r="1"/> <circle cx="5" cy="5" r="1"/> <circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/> <circle cx="12" cy="19" r="1"/> <circle cx="19" cy="19" r="1"/> <circle cx="5" cy="19" r="1"/></svg></button></div></div><nav class="x-dt m-tabs" role="tablist" aria-label="Location sections" style="background:none"><a class="m-tab" role="tab" aria-current="page" aria-selected="true">About</a><a class="m-tab" role="tab" aria-selected="false">Notes</a><a class="m-tab" role="tab" aria-selected="false">Gallery</a><a class="m-tab" role="tab" aria-selected="false">Inspections</a></nav><div class="x-body">
+<dl class="x-dl"><dt>Address</dt><dd class="js-addr">100 City Centre Dr, Mississauga, ON</dd><dt>Phone</dt><dd>(905) 555-0144</dd><dt>Franchisee</dt><dd>Maple Crest Foods</dd><dt>Opened</dt><dd>Mar 14, 2019</dd></dl>
+<div class="x-sec">Lease</div>
+<dl class="x-dl"><dt>Landlord</dt><dd>City Centre Properties</dd><dt>Expires</dt><dd>Jun 30, 2028</dd><dt>Renewal</dt><dd class="m-t4">—</dd></dl>
+</div></aside>
+</div>
+<div class="x-ov" hidden>
+<div class="x-dlg" role="dialog" aria-modal="true" aria-labelledby="dp-t"><div class="x-dh"><span class="x-av"><svg class="m-icon " width="18" height="18" style="width:18px;height:18px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></span><div class="x-tt"><h2 id="dp-t" class="js-name">Square One</h2><span class="js-ctx">#1053 · Peel · Open</span></div><div class="x-nav"><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Previous location" title="Previous (K)"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Next location" title="Next (J)"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="More actions"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/> <circle cx="19" cy="5" r="1"/> <circle cx="5" cy="5" r="1"/> <circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/> <circle cx="12" cy="19" r="1"/> <circle cx="19" cy="19" r="1"/> <circle cx="5" cy="19" r="1"/></svg></button><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Close"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div><nav class="x-dt m-tabs" role="tablist" aria-label="Location sections" style="background:none"><a class="m-tab" role="tab" aria-current="page" aria-selected="true">About</a><a class="m-tab" role="tab" aria-selected="false">Notes</a><a class="m-tab" role="tab" aria-selected="false">Gallery</a><a class="m-tab" role="tab" aria-selected="false">Inspections</a></nav><div class="x-body">
+<dl class="x-dl"><dt>Address</dt><dd class="js-addr">100 City Centre Dr, Mississauga, ON</dd><dt>Phone</dt><dd>(905) 555-0144</dd><dt>Franchisee</dt><dd>Maple Crest Foods</dd><dt>Opened</dt><dd>Mar 14, 2019</dd></dl>
+<div class="x-sec">Lease</div>
+<dl class="x-dl"><dt>Landlord</dt><dd>City Centre Properties</dd><dt>Expires</dt><dd>Jun 30, 2028</dd><dt>Renewal</dt><dd class="m-t4">—</dd></dl>
+</div>
+<div class="x-ft"><button type="button" class="m-btn m-btn--secondary js-close">Close</button><button type="button" class="m-btn m-btn--primary">Edit location</button></div>
+</div></div>
+</div>
+<span class="x-lbl js-lbl"></span>
+</div>
+<script>
+(function(){
+var sc=document.querySelector('.x-scene'),ov=sc.querySelector('.x-ov'),tg=sc.querySelector('.js-toggle'),lbl=document.querySelector('.js-lbl'),rows=[].slice.call(sc.querySelectorAll('.x-grid .x-gr'));
+var L={reader:'Reader view: the pane is always visible and follows the selected row. Actions (Edit location) open a dialog.',table:'Table view: the grid is full width; clicking a row opens the record in a Large (512px) detail dialog.'};
+function pick(r){rows.forEach(function(x){x.classList.remove('x-on')});r.classList.add('x-on');var c=r.children;sc.querySelectorAll('.js-name').forEach(function(n){n.textContent=c[1].textContent});sc.querySelectorAll('.js-ctx').forEach(function(n){n.textContent=c[3].textContent+' · '+c[2].textContent});var A={'Port Credit':'88 Lakeshore Rd E, Mississauga, ON','Square One':'100 City Centre Dr, Mississauga, ON','Bramalea':'25 Peel Centre Dr, Brampton, ON','Erin Mills':'5100 Erin Mills Pkwy, Mississauga, ON','Oakville Kerr':'240 Leighland Ave, Oakville, ON','Burlington Brant':'777 Guelph Line, Burlington, ON'};sc.querySelectorAll('.js-addr').forEach(function(n){n.textContent=A[c[1].textContent]||'—'});}
+function view(v){sc.dataset.view=v;tg.setAttribute('aria-pressed',v==='reader');tg.textContent='Show detail pane: '+(v==='reader'?'on':'off');ov.hidden=true;lbl.textContent=L[v];}
+rows.forEach(function(r){r.addEventListener('click',function(){pick(r);if(sc.dataset.view==='table')ov.hidden=false;})});
+tg.addEventListener('click',function(){view(sc.dataset.view==='reader'?'table':'reader')});
+ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.js-close')||e.target.closest('[aria-label=Close]'))ov.hidden=true;});
+sc.querySelectorAll('.x-dt').forEach(function(n){var t=n.querySelectorAll('.m-tab');t.forEach(function(a){a.addEventListener('click',function(){t.forEach(function(x){x.removeAttribute('aria-current');x.setAttribute('aria-selected','false')});a.setAttribute('aria-current','page');a.setAttribute('aria-selected','true')})})});
+pick(rows[1]);view('reader');
+})();
+</script>
+</body>
+</html>

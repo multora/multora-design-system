@@ -1,0 +1,24 @@
+<!-- @dsCard group="Navigation" height=500 subtitle="240px, beside the rail, for modules with sections" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>SectionMenu</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.x-lbl{color:var(--text-quaternary)}.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+
+.x-sm{width:240px;min-height:420px;box-sizing:border-box;background:var(--bg-primary);border:1px solid var(--border-secondary);display:flex;flex-direction:column}
+.x-h{height:56px;display:flex;align-items:center;padding:0 16px;font-size:16px;line-height:24px;font-weight:600;color:var(--text-primary)}
+.x-list{display:flex;flex-direction:column;gap:2px;padding:4px 8px 8px}
+.x-gl{padding:8px 12px 4px;font-size:12px;line-height:18px;font-weight:500;color:var(--text-tertiary)}
+.x-row2{display:flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--radius-md);color:var(--text-secondary);text-decoration:none;cursor:pointer}
+.x-row2:hover{background:var(--bg-primary_hover)}
+.x-on{background:var(--bg-brand-primary);color:var(--text-brand);font-weight:500}.x-on:hover{background:var(--bg-brand-primary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap" style="flex-direction:row;align-items:flex-start;gap:24px">
+<nav class="x-sm" aria-label="Organization"><div class="x-h">Organization</div><div class="x-list"><div class="x-gl">Directory</div><a class="x-row2 x-on" aria-current="page">Locations</a><a class="x-row2">Franchisees</a><a class="x-row2">Landlords</a><div class="x-gl">Clients</div><a class="x-row2">Clients</a><a class="x-row2">Sites</a><div class="x-gl">Users</div><a class="x-row2">People</a><a class="x-row2">Departments</a><a class="x-row2">Groups</a><a class="x-row2">Cost center</a></div></nav>
+<span class="x-lbl" style="max-width:220px">56px heading lines up with the page header. Active row: bg-brand-primary, text-brand, 500. Group labels in caption, never uppercase.</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!-- @dsCard group="Data" height=520 subtitle="Header tier 3, cells tier 2, name tier 1" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Data grid</title></head>
+<body>
+<div style="padding:16px">
+<div style="border:1px solid var(--border-secondary);overflow-x:auto">
+<table class="m-grid" style="min-width:560px">
+<thead><tr><th style="width:28px"></th><th>#</th><th>Name<span class="m-sort" aria-label="sort 1">1</span></th><th>Region</th><th class="m-r">Audit</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><span class="m-dot m-dot--success" title="Open"></span></td><td class="m-num">6524</td><td class="m-name">Port Credit</td><td>GTA Central</td><td class="m-r">92.4</td><td><span class="m-badge m-badge--success">Completed</span></td></tr>
+<tr aria-selected="true"><td><span class="m-dot m-dot--success" title="Open"></span></td><td class="m-num">6114</td><td class="m-name">Richmond Hill</td><td>GTA Central</td><td class="m-r">78.0</td><td><span class="m-badge m-badge--warning">Follow-up</span></td></tr>
+<tr><td><span class="m-dot m-dot--brand" title="Opening soon"></span></td><td class="m-t4">—</td><td class="m-name">Scarborough</td><td>GTA East</td><td class="m-r m-t4">—</td><td><span class="m-badge m-badge--neutral">Draft</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="padding:0 16px 16px">
+<div class="m-card" style="max-width:560px">
+<div class="m-card-h"><span class="m-card-t">Lowest audit scores</span><button type="button" class="m-btn m-btn--ghost m-btn--sm">View all</button></div>
+<table class="m-grid">
+<thead><tr><th>Location</th><th class="m-r">Audit</th></tr></thead>
+<tbody>
+<tr><td><div class="m-cell2"><span>Barrie</span><span>Ontario North</span></div></td><td class="m-r">71.5</td></tr>
+<tr><td><div class="m-cell2"><span>Richmond Hill</span><span>GTA Central</span></div></td><td class="m-r">78.0</td></tr>
+</tbody>
+</table>
+</div>
+<p class="m-t4" style="margin:8px 0 0">In a card: header px-4 py-3, 48px; cells px-4 py-3; two-line name with the subheading in text-tertiary, gap-0.</p>
+</div>
+</body>
+</html>

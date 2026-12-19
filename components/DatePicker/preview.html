@@ -1,0 +1,42 @@
+<!-- @dsCard group="Forms" height=420 subtitle="Dates and date ranges" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>DatePicker</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-cal{margin-top:4px;padding:12px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.x-ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.x-cg{display:grid;grid-template-columns:repeat(7,32px);gap:0;justify-content:center}
+.x-cg span{display:grid;place-items:center;height:32px;border-radius:var(--radius-md);color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.x-cg .x-wd{color:var(--text-tertiary);font-weight:500;height:28px}
+.x-cg .x-oth{color:var(--text-quaternary)}
+.x-cg .x-today{box-shadow:inset 0 0 0 1px var(--border-primary)}
+.x-cg .x-pick{background:var(--bg-brand-solid);color:var(--text-on-brand);font-weight:500}
+.x-pill{padding:6px 12px;border-radius:var(--radius-md);color:var(--text-tertiary);font-weight:500}
+.x-pill.x-on{background:var(--bg-brand-primary);color:var(--text-brand)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start">
+<div class="m-field" style="max-width:240px"><label for="d1">Inspection date</label><span class="m-input"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/></svg><input id="d1" value="Oct 23, 2026"></span>
+<div class="x-cal" role="group" aria-label="October 2026">
+<div class="x-ch"><button type="button" class="m-btn m-btn--ghost m-btn--xs m-btn--icon" aria-label="Previous month"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="m-t1" style="font-weight:600">October 2026</span><button type="button" class="m-btn m-btn--ghost m-btn--xs m-btn--icon" aria-label="Next month"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<div class="x-cg" id="cg"></div></div></div>
+<div class="m-field"><label>Date range</label><div class="x-row" style="gap:6px"><span class="x-pill x-on">Last 30 days</span><span class="x-pill">This quarter</span><span class="x-pill">Year to date</span><span class="x-pill">Custom</span></div>
+<span class="m-input" style="max-width:260px"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/></svg><input aria-label="Date range" value="Sep 24 – Oct 23, 2026"></span><span class="m-hint">Ranges include both days.</span></div>
+</div>
+<span class="x-lbl">Dates read “Oct 23, 2026”. Today is outlined; the selected day is bg-brand-solid; weekends are not dimmed.</span>
+</div>
+<script>
+(function(){var g=document.getElementById('cg'),h='';['S','M','T','W','T','F','S'].forEach(function(d){h+='<span class="x-wd">'+d+'</span>'});
+var prev=[27,28,29,30];prev.forEach(function(d){h+='<span class="x-oth">'+d+'</span>'});
+for(var d=1;d<=31;d++){h+='<span class="'+(d===21?'x-today':d===23?'x-pick':'')+'">'+d+'</span>'}g.innerHTML=h;})();
+</script>
+</body>
+</html>

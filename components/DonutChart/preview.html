@@ -1,0 +1,36 @@
+<!-- @dsCard group="Charts" height=330 subtitle="Share of a whole, five parts or fewer" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>DonutChart</title></head>
+<body>
+<div style="padding:16px">
+<div class="m-card m-chart" data-chart>
+<div class="m-card-h"><span class="m-card-t">Courses by type</span><div class="m-pills" role="tablist" aria-label="View"><button type="button" role="tab" class="m-pill" aria-selected="true" data-view="chart">Chart</button><button type="button" role="tab" class="m-pill" aria-selected="false" data-view="table">Table</button></div></div>
+<div class="m-card-b">
+<div data-pane="chart" style="position:relative;display:flex;flex-direction:column;gap:12px"><svg viewBox="0 0 640 200" role="img" aria-label="Donut chart: courses by type, 100 total"><circle tabindex="0" cx="100" cy="100" r="72" fill="none" style="stroke:var(--chart-1)" stroke-width="20" stroke-dasharray="188.00 264.39" stroke-dashoffset="0.00" transform="rotate(-90 100 100)" data-tip="[&quot;Onboarding&quot;, [&quot;--chart-1&quot;, &quot;Courses&quot;, &quot;42 · 42%&quot;]]"/><circle tabindex="0" cx="100" cy="100" r="72" fill="none" style="stroke:var(--chart-2)" stroke-width="20" stroke-dasharray="124.67 327.72" stroke-dashoffset="-190.00" transform="rotate(-90 100 100)" data-tip="[&quot;Food safety&quot;, [&quot;--chart-2&quot;, &quot;Courses&quot;, &quot;28 · 28%&quot;]]"/><circle tabindex="0" cx="100" cy="100" r="72" fill="none" style="stroke:var(--chart-3)" stroke-width="20" stroke-dasharray="79.43 372.96" stroke-dashoffset="-316.67" transform="rotate(-90 100 100)" data-tip="[&quot;Operations&quot;, [&quot;--chart-3&quot;, &quot;Courses&quot;, &quot;18 · 18%&quot;]]"/><circle tabindex="0" cx="100" cy="100" r="72" fill="none" style="stroke:var(--chart-4)" stroke-width="20" stroke-dasharray="52.29 400.10" stroke-dashoffset="-398.10" transform="rotate(-90 100 100)" data-tip="[&quot;Leadership&quot;, [&quot;--chart-4&quot;, &quot;Courses&quot;, &quot;12 · 12%&quot;]]"/><text x="100" y="106" text-anchor="middle" style="font-size:24px;font-weight:600;fill:var(--text-primary)">100</text><text x="100" y="124" text-anchor="middle">courses</text><rect x="232" y="35" width="10" height="10" rx="2" style="fill:var(--chart-1)"/><text x="250" y="44" style="fill:var(--text-secondary);font-size:14px">Onboarding</text><text class="m-vp" x="470" y="44" text-anchor="end" style="font-size:14px">42</text><text x="520" y="44" text-anchor="end">42%</text><rect x="232" y="71" width="10" height="10" rx="2" style="fill:var(--chart-2)"/><text x="250" y="80" style="fill:var(--text-secondary);font-size:14px">Food safety</text><text class="m-vp" x="470" y="80" text-anchor="end" style="font-size:14px">28</text><text x="520" y="80" text-anchor="end">28%</text><rect x="232" y="107" width="10" height="10" rx="2" style="fill:var(--chart-3)"/><text x="250" y="116" style="fill:var(--text-secondary);font-size:14px">Operations</text><text class="m-vp" x="470" y="116" text-anchor="end" style="font-size:14px">18</text><text x="520" y="116" text-anchor="end">18%</text><rect x="232" y="143" width="10" height="10" rx="2" style="fill:var(--chart-4)"/><text x="250" y="152" style="fill:var(--text-secondary);font-size:14px">Leadership</text><text class="m-vp" x="470" y="152" text-anchor="end" style="font-size:14px">12</text><text x="520" y="152" text-anchor="end">12%</text></svg><div class="m-tip" hidden></div></div>
+<div data-pane="table" hidden style="max-height:320px;overflow:auto"><table class="m-grid"><thead><tr><th class="">Type</th><th class="m-r">Courses</th><th class="m-r">Share</th></tr></thead><tbody><tr><td class="m-name">Onboarding</td><td class="m-r">42</td><td class="m-r">42%</td></tr><tr><td class="m-name">Food safety</td><td class="m-r">28</td><td class="m-r">28%</td></tr><tr><td class="m-name">Operations</td><td class="m-r">18</td><td class="m-r">18%</td></tr><tr><td class="m-name">Leadership</td><td class="m-r">12</td><td class="m-r">12%</td></tr></tbody></table></div>
+
+</div></div>
+</div>
+<script>
+document.querySelectorAll('[data-chart]').forEach(function(card){
+  card.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+    card.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    card.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.view});
+  })});
+  var host=card.querySelector('[data-pane=chart]'),t=card.querySelector('.m-tip');if(!host||!t)return;
+  function show(el,x,y){var d=JSON.parse(el.getAttribute('data-tip')),h='<b>'+d[0]+'</b>';
+    for(var i=1;i<d.length;i++){var r=d[i];h+='<div>'+(r[0]?'<i style="background:var('+r[0]+')"></i>':'')+r[1]+'<em>'+r[2]+'</em></div>'}
+    t.innerHTML=h;t.hidden=false;var w=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+    var l=x+14;if(l+tw>w)l=Math.max(0,x-tw-14);var tp=Math.max(0,y-th-10);t.style.left=l+'px';t.style.top=tp+'px'}
+  function hide(){t.hidden=true}
+  host.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('mousemove',function(e){var r=host.getBoundingClientRect();show(el,e.clientX-r.left,e.clientY-r.top)});
+    el.addEventListener('mouseleave',hide);
+    el.addEventListener('focus',function(){var r=host.getBoundingClientRect(),b=el.getBoundingClientRect();show(el,b.left-r.left+b.width/2,b.top-r.top)});
+    el.addEventListener('blur',hide);
+  });
+});
+</script>
+</body>
+</html>

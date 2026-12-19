@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=390 subtitle="Change the plan: three tiers, monthly or annual" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>PlanPicker</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.x-lbl{color:var(--text-quaternary)}.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+
+.x-pp{max-width:600px;display:flex;flex-direction:column;gap:12px}.x-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.x-h h3{margin:0;font-size:16px;font-weight:600;color:var(--text-primary)}
+.x-term{display:inline-flex;gap:4px;border-radius:var(--radius-lg);border:1px solid var(--border-secondary);background:var(--bg-secondary);padding:2px}
+.x-term button{height:24px;padding:0 10px;border:0;border-radius:var(--radius-md);background:none;font:inherit;font-weight:500;color:var(--text-tertiary);cursor:pointer}.x-term button[aria-pressed=true]{background:var(--bg-brand-primary);color:var(--text-brand)}
+.x-plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.x-pl{display:flex;flex-direction:column;gap:8px;border-radius:var(--radius-md);border:1px solid var(--border-secondary);background:var(--bg-primary);padding:10px 12px}.x-pl.x-cur{border-color:var(--border-brand);background:var(--bg-brand-primary)}
+.x-nm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:500;color:var(--text-primary)}.x-cc{border-radius:var(--radius-md);padding:0 6px;font-size:12px;font-weight:500;color:var(--text-brand)}
+.x-pr{color:var(--text-secondary);font-variant-numeric:tabular-nums}.x-pr small{font-size:12px;color:var(--text-tertiary)}.x-ft{margin:0;color:var(--text-tertiary)}
+.x-pause{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-radius:var(--radius-md);border:1px solid var(--border-secondary);background:var(--bg-secondary);padding:8px 12px;color:var(--text-secondary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap"><section class="x-pp" aria-label="Plan">
+<div class="x-h"><h3>Plan</h3><div class="x-term" role="group" aria-label="Billing term"><button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Annual</button></div></div>
+<ul class="x-plans"><li class="x-pl"><div class="x-nm">Essentials</div><div class="x-pr">$— CAD <small>per location / month</small></div><button type="button" class="m-btn m-btn--secondary m-btn--sm" style="align-self:flex-start">Choose Essentials</button></li><li class="x-pl x-cur"><div class="x-nm">Professional<span class="x-cc">Current</span></div><div class="x-pr">$— CAD <small>per location / month</small></div></li><li class="x-pl"><div class="x-nm">Enterprise</div><div class="x-pr">$— CAD <small>per location / month</small></div><button type="button" class="m-btn m-btn--secondary m-btn--sm" style="align-self:flex-start">Choose Enterprise</button></li></ul>
+<p class="x-ft">Annual plans are paid upfront and are 50% off. Prices exclude tax.</p>
+<div class="x-pause"><span>Your trial ended without a payment method, so the subscription is paused. Your data is kept.</span><button type="button" class="m-btn m-btn--primary m-btn--sm">Resume subscription</button></div>
+</section><span class="x-lbl">Prices come from the billing catalog, so they're shown as a dash here.</span></div>
+</body>
+</html>

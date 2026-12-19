@@ -1,0 +1,27 @@
+<!-- @dsCard group="Layout" height=420 subtitle="Header and body, both px-4 py-3" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Card</title>
+<style>
+.x-wrap{padding:16px;display:flex;flex-direction:column;gap:12px}
+.x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.x-li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-tertiary)}
+.x-li:first-child{padding-top:0}.x-li:last-child{border-bottom:0;padding-bottom:0}
+.x-two{display:flex;flex-direction:column}.x-two span:first-child{font-weight:500;color:var(--text-primary)}.x-two span+span{font-size:12px;line-height:18px;color:var(--text-tertiary)}
+.x-big{font-size:24px;line-height:32px;font-weight:600;color:var(--text-primary)}
+.x-meta{font-size:12px;line-height:18px;color:var(--text-tertiary)}
+.x-bar{display:block;height:6px;border-radius:9999px;background:var(--bg-quaternary);overflow:hidden}.x-bar i{display:block;height:100%;width:68%;background:var(--bg-brand-solid);border-radius:9999px}
+.x-lbl{color:var(--text-quaternary)}
+.m-card-t{color:var(--text-secondary)}
+</style></head>
+<body>
+<div class="x-wrap">
+<div class="x-grid">
+<section class="m-card" aria-labelledby="c1"><div class="m-card-h"><h2 id="c1" class="m-card-t" style="margin:0;font-size:14px;line-height:20px">Recent inspections</h2><button type="button" class="m-btn m-btn--ghost m-btn--sm">View all</button></div><div class="m-card-b" style="gap:0"><div class="x-li"><div class="x-two"><span>Port Credit</span><span>Today, 9:40 AM</span></div><span class="m-badge m-badge--success">Completed</span></div><div class="x-li"><div class="x-two"><span>Richmond Hill</span><span>Yesterday</span></div><span class="m-badge m-badge--warning">Follow-up</span></div><div class="x-li"><div class="x-two"><span>Scarborough</span><span>Oct 27</span></div><span class="m-badge m-badge--error">Failed</span></div></div></section>
+<section class="m-card" aria-labelledby="c2"><div class="m-card-h"><h2 id="c2" class="m-card-t" style="margin:0;font-size:14px;line-height:20px">Course completion</h2><button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Card actions"><svg class="m-icon" width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/></svg></button></div><div class="m-card-b"><div><div class="x-big">68%</div><div class="x-meta">142 of 210 people finished Food safety</div></div><span class="x-bar" role="progressbar" aria-label="Course completion" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><i></i></span></div></section>
+<section class="m-card" aria-labelledby="c3"><div class="m-card-h"><h2 id="c3" class="m-card-t" style="margin:0;font-size:14px;line-height:20px">Notes</h2></div><div class="m-card-b"><p style="margin:0">Lease renewal talks start in January. Landlord wants a 3-year term.</p><span class="x-meta">Amira Siddiqui · Oct 24</span></div></section>
+</div>
+<span class="x-lbl">Title text-sm font-medium text-secondary, left; actions right (ghost, 28px). Header and body px-4 py-3: the header is 44px with a border-secondary line, and its 28px buttons take -my-1 so they don't stretch it. Body stacks with gap-3.</span>
+</div>
+</body>
+</html>

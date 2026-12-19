@@ -1,0 +1,28 @@
+<!-- @dsCard group="Navigation" height=190 subtitle="Where you are inside a module" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Breadcrumbs</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-bc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
+.x-bc li{display:inline-flex;align-items:center;color:var(--fg-quaternary)}
+.x-bc a{color:var(--text-tertiary);text-decoration:none;border-radius:var(--radius-sm)}
+.x-bc a:hover{color:var(--text-secondary);text-decoration:underline}
+.x-bc a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.x-bc [aria-current]{color:var(--text-primary);font-weight:500}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<nav aria-label="Breadcrumb"><ol class="x-bc"><li><a href="#">Directory</a></li><li aria-hidden="true"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li><li><a href="#">Locations</a></li><li aria-hidden="true"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li><li><span aria-current="page">Port Credit</span></li></ol></nav>
+<nav aria-label="Breadcrumb"><ol class="x-bc"><li><a href="#">LMS</a></li><li aria-hidden="true"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li><li><a href="#">Manage courses</a></li><li aria-hidden="true"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li><li><a href="#">Food safety basics</a></li><li aria-hidden="true"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li><li><span aria-current="page">Lesson 3: Storage</span></li></ol></nav>
+<span class="x-lbl">Ancestors are links in text-tertiary; the current page is text-primary 500 and not a link. Chevrons in fg-quaternary.</span>
+</div>
+
+</body>
+</html>

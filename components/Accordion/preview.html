@@ -1,0 +1,37 @@
+<!-- @dsCard group="Layout" height=320 subtitle="Sections that open in place" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Accordion</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-acc{border-bottom:1px solid var(--border-tertiary)}.x-acc:last-child{border-bottom:0}
+.x-acc h3{margin:0;font:inherit}
+.x-acc button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 16px;border:0;background:none;font:inherit;cursor:pointer;text-align:left}
+.x-acc button span:first-of-type{color:var(--text-primary);font-weight:500}
+.x-ac{margin-left:auto;color:var(--text-tertiary)}
+.x-acc button:hover{background:var(--bg-primary_hover)}
+.x-acc button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
+.x-chev{color:var(--fg-quaternary);transition:transform 150ms var(--ease-out)}
+.x-acc[data-open=true] .x-chev{transform:rotate(90deg)}
+.x-ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows 150ms var(--ease-in)}
+.x-acc[data-open=true] .x-ab{grid-template-rows:1fr;transition:grid-template-rows 200ms var(--ease-out)}
+.x-ab>div{overflow:hidden}.x-ab p{margin:0;padding:0 16px 12px 38px;color:var(--text-secondary)}
+
+</style>
+</head>
+<body>
+<div class="x-wrap" style="max-width:560px">
+<div class="x-panel">
+<div class="x-acc" data-open="true"><h3><button type="button" aria-expanded="true" aria-controls="a1"><svg class="m-icon x-chev" width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Contact details</span><span class="x-ac">4 fields</span></button></h3><div class="x-ab" id="a1"><div><p>Phone, email, website and social links shown on the location's public profile.</p></div></div></div>
+<div class="x-acc" data-open="false"><h3><button type="button" aria-expanded="false" aria-controls="a2"><svg class="m-icon x-chev" width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Opening hours</span><span class="x-ac">Mon–Sun</span></button></h3><div class="x-ab" id="a2"><div><p>Regular hours, holiday hours and seasonal changes.</p></div></div></div>
+<div class="x-acc" data-open="false"><h3><button type="button" aria-expanded="false" aria-controls="a3"><svg class="m-icon x-chev" width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Lease</span><span class="x-ac">Expires Jun 2028</span></button></h3><div class="x-ab" id="a3"><div><p>Landlord, term, renewal options and documents.</p></div></div></div>
+</div>
+<span class="x-lbl">40px headers, chevron rotates 90°, body opens via grid rows in 200ms. A summary on the right says what's inside.</span>
+</div>
+<script>document.querySelectorAll('.x-acc button').forEach(function(b){b.onclick=function(){var a=b.closest('.x-acc'),o=a.dataset.open!=='true';a.dataset.open=o;b.setAttribute('aria-expanded',o)}})</script>
+</body>
+</html>

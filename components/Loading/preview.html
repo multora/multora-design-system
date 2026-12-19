@@ -1,0 +1,15 @@
+<!-- @dsCard group="Motion" height=170 subtitle="Button, skeleton, progress bar" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Loading</title></head>
+<body>
+<div class="m-demos">
+<div class="m-demo"><span class="m-t3">Button (click it)</span><div><button type="button" class="m-btn m-btn--primary" id="b1"><svg class="m-icon m-spin" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/> <path d="m16.2 7.8 2.9-2.9"/> <path d="M18 12h4"/> <path d="m16.2 16.2 2.9 2.9"/> <path d="M12 18v4"/> <path d="m4.9 19.1 2.9-2.9"/> <path d="M2 12h4"/> <path d="m4.9 4.9 2.9 2.9"/></svg>Save changes</button></div><span class="m-t3">Keeps its width. Spinner before the label.</span></div>
+<div class="m-demo"><span class="m-t3">Skeleton (content areas)</span><div style="display:grid;gap:8px;padding:12px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)"><div class="m-sk" style="width:60%"></div><div class="m-sk"></div><div class="m-sk" style="width:80%"></div></div></div>
+<div class="m-demo"><span class="m-t3">Indeterminate bar (page or panel)</span><div class="m-bar" role="progressbar" aria-label="Loading"><i></i></div></div>
+</div>
+<script>
+document.getElementById('b1').addEventListener('click',function(){var b=this;b.classList.add('is-loading');b.setAttribute('aria-busy','true');setTimeout(function(){b.classList.remove('is-loading');b.removeAttribute('aria-busy')},1600)});
+</script>
+</body>
+</html>

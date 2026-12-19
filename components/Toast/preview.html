@@ -1,0 +1,35 @@
+<!-- @dsCard group="Feedback" height=300 subtitle="Confirms a finished action without interrupting" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Toast</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-toast{display:flex;align-items:flex-start;gap:10px;width:340px;box-sizing:border-box;padding:12px;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl)}
+.x-ti{display:flex;padding-top:2px}.x-ok{color:var(--fg-success)}.x-err{color:var(--fg-error)}.x-inf{color:var(--fg-tertiary)}
+.x-tb{flex:1;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.x-tt{color:var(--text-primary);font-weight:500}.x-ts{color:var(--text-tertiary)}
+.x-undo{height:auto;padding:0;margin-top:4px;font-weight:500}
+.m-btn--link{color:var(--text-brand);background:none;border:0}
+.m-btn--link:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div class="x-row" style="align-items:flex-start">
+<div class="x-toast" role="status"><span class="x-ti x-ok"><svg class="m-icon " width="16" height="16" style="width:16px;height:16px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/> <path d="m16 9-5.5 5.5L8 12"/></svg></span><div class="x-tb"><span class="x-tt">Location saved</span></div><button type="button" class="m-btn m-btn--ghost m-btn--xs m-btn--icon" aria-label="Dismiss"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div>
+<div class="x-toast" role="status"><span class="x-ti x-ok"><svg class="m-icon " width="16" height="16" style="width:16px;height:16px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/> <path d="m16 9-5.5 5.5L8 12"/></svg></span><div class="x-tb"><span class="x-tt">3 locations moved to Ontario West</span><button type="button" class="m-btn m-btn--link x-undo">Undo</button></div><button type="button" class="m-btn m-btn--ghost m-btn--xs m-btn--icon" aria-label="Dismiss"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div>
+</div>
+<div class="x-row" style="align-items:flex-start">
+<div class="x-toast" role="alert"><span class="x-ti x-err"><svg class="m-icon " width="16" height="16" style="width:16px;height:16px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/> <line x1="12" x2="12" y1="8" y2="12"/> <line x1="12" x2="12.01" y1="16" y2="16"/></svg></span><div class="x-tb"><span class="x-tt">Couldn't import 12 rows</span><span class="x-ts">Rows 4, 9 and 10 more are missing a location number.</span><button type="button" class="m-btn m-btn--link x-undo">Download error report</button></div><button type="button" class="m-btn m-btn--ghost m-btn--xs m-btn--icon" aria-label="Dismiss"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div>
+<div class="x-toast" role="status"><span class="x-ti x-inf"><svg class="m-icon " width="16" height="16" style="width:16px;height:16px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></svg></span><div class="x-tb"><span class="x-tt">Export is running</span><span class="x-ts">We'll email you when the file is ready.</span></div><button type="button" class="m-btn m-btn--ghost m-btn--xs m-btn--icon" aria-label="Dismiss"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div>
+</div>
+<span class="x-lbl">Bottom right, stacked upward, 360px wide. Success and info dismiss after 4s (paused on hover); errors stay until dismissed.</span>
+</div>
+
+</body>
+</html>

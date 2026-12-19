@@ -1,0 +1,32 @@
+<!-- @dsCard group="Data" height=200 subtitle="Moving through long tables" -->
+<!doctype html>
+<html>
+<head><link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/components.css"><meta charset="utf-8"><title>Pagination</title>
+<style>
+.x-wrap{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.x-lbl{color:var(--text-quaternary)}
+.x-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.x-panel{background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-md)}
+
+.x-pg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 12px}
+.x-n{font-weight:500;font-variant-numeric:tabular-nums}
+.x-pn{min-width:28px;height:28px;border:0;border-radius:var(--radius-md);background:none;color:var(--text-tertiary);font:inherit;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer}
+.x-pn:hover{background:var(--bg-primary_hover)}
+.x-pn[aria-current=page]{background:var(--bg-brand-primary);color:var(--text-brand)}
+.x-pn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<div class="x-wrap">
+<div class="x-panel x-pg"><span class="m-t3">Showing <b class="m-t2 x-n">51–100</b> of <b class="m-t2 x-n">1,284</b> locations</span>
+<nav aria-label="Pagination" class="x-row" style="gap:4px">
+<button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Previous page"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" class="x-pn">1</button><button type="button" class="x-pn" aria-current="page">2</button><button type="button" class="x-pn">3</button><span class="m-t4" aria-hidden="true">…</span><button type="button" class="x-pn">26</button>
+<button type="button" class="m-btn m-btn--ghost m-btn--sm m-btn--icon" aria-label="Next page"><svg class="m-icon " width="14" height="14" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></nav>
+<label class="x-row" style="gap:8px"><span class="m-t3">Rows</span><span class="m-input" style="height:28px;padding:0 6px"><select aria-label="Rows per page"><option>25</option><option selected>50</option><option>100</option></select></span></label></div>
+<span class="x-lbl">Below the grid, inside its panel. Count left, pages center, page size right.</span>
+</div>
+
+</body>
+</html>
