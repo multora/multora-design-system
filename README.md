@@ -26,7 +26,7 @@ Load Inter and Inter Tight yourself (both are open source, SIL OFL). The system 
 ## Licence
 
 - Code, tokens and CSS: [MIT](LICENSE).
-- Documentation (`docs/` and the component READMEs): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Documentation (`docs/` and the component READMEs): [CC BY 4.0](LICENSE-DOCS.txt).
 - Icons are [Lucide](https://lucide.dev) and fonts are Inter. See [NOTICE.md](NOTICE.md) for their licences.
 - The Multora name and logo are not licensed for reuse.
 
